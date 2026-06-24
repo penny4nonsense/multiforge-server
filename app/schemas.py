@@ -16,7 +16,7 @@ class MessageOut(BaseModel):
 class ConversationOut(BaseModel):
     id: str
     title: Optional[str]
-    user: str
+    username: str
     created_at: datetime
     updated_at: datetime
     messages: list[MessageOut] = []
@@ -30,10 +30,9 @@ class ChatRequest(BaseModel):
     message: str
     user: str = "jason"
 
-
 class MemoryOut(BaseModel):
     id: str
-    user: str
+    username: str
     type: str
     category: str
     content: str

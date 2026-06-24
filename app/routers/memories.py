@@ -10,7 +10,7 @@ router = APIRouter()
 def list_memories(user: str = "jason", db: Session = Depends(get_db)):
     return db.query(models.Memory).filter(
         models.Memory.confirmed == True,
-        models.Memory.user == user
+        models.Memory.username == user
     ).order_by(models.Memory.created_at.desc()).all()
 
 
@@ -23,7 +23,7 @@ def confirm_memories(request: schemas.ConfirmMemoryRequest, user: str = "jason",
             category=proposal.category,
             content=proposal.content,
             confirmed=True,
-            user=user,
+            username=user,
         )
         db.add(memory)
         saved.append(memory)

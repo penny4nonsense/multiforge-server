@@ -15,7 +15,7 @@ class Conversation(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     title = Column(String, nullable=True)
-    user = Column(String, nullable=False, default="jason")
+    username = Column(String, nullable=False, default="jason")
     created_at = Column(DateTime(timezone=True), default=utcnow)
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
@@ -39,7 +39,7 @@ class Memory(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     type = Column(String, nullable=False)       # preference / fact / project
-    user = Column(String, nullable=False, default="jason")
+    username = Column(String, nullable=False, default="jason")
     category = Column(String, nullable=False)
     content = Column(Text, nullable=False)
     confirmed = Column(Boolean, default=False)
