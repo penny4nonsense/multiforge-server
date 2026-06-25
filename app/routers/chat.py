@@ -76,7 +76,7 @@ def chat(request: schemas.ChatRequest, db: Session = Depends(get_db)):
             {"role": m.role, "content": m.content} for m in messages
         ]
 
-    reply, proposals = agent.chat_with_proposals(request.message)
+    reply, proposals, images = agent.chat_with_proposals(request.message)
 
     db.add(models.Message(
         conversation_id=conv.id,
@@ -94,6 +94,7 @@ def chat(request: schemas.ChatRequest, db: Session = Depends(get_db)):
     return {
         "conversation_id": conv.id,
         "reply": reply,
+        "images": images,
         "proposals": [
             {"type": p.type, "category": p.category, "content": p.content}
             for p in proposals
