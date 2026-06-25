@@ -7,6 +7,7 @@ class MessageOut(BaseModel):
     id: str
     role: str
     content: str
+    images: list[str] = []
     created_at: datetime
 
     class Config:

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, Base
-from app.routers import chat, conversations, memories
+from app.routers import chat, conversations, memories, images
 
 Base.metadata.create_all(bind=engine)
 
@@ -22,6 +22,7 @@ app.add_middleware(
 app.include_router(chat.router, prefix="/chat", tags=["chat"])
 app.include_router(conversations.router, prefix="/conversations", tags=["conversations"])
 app.include_router(memories.router, prefix="/memories", tags=["memories"])
+app.include_router(images.router, prefix="/images", tags=["images"])
 
 @app.get("/health")
 def health():

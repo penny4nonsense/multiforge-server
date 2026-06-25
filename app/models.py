@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, Integer, Text, DateTime, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
+from sqlalchemy.dialects.postgresql import JSONB
 from datetime import datetime, timezone
 import uuid
 
@@ -32,6 +33,7 @@ class Message(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow)
 
     conversation = relationship("Conversation", back_populates="messages")
+    images = Column(JSONB, default=list)
 
 
 class Memory(Base):

@@ -4,6 +4,8 @@ from app.database import get_db
 from app import models, schemas
 from datetime import datetime, timezone
 import uuid
+import base64
+import os
 from multiforge.agent import Agent
 from multiforge.memory.pg_store import PostgresMemoryStore
 from multiforge.tools.tavily import TavilySearch
@@ -12,6 +14,9 @@ from multiforge.tools.semantic_scholar import SemanticScholarSearch
 from multiforge.tools.wikipedia import WikipediaSearch
 from multiforge.tools.code_interpreter import CodeInterpreter
 from multiforge.tools.pdf_reader import PDFReader
+
+IMAGES_DIR = "/mnt/raid/multiforge-images"
+os.makedirs(IMAGES_DIR, exist_ok=True)
 
 _tools = [
     TavilySearch(),
@@ -23,7 +28,6 @@ _tools = [
 ]
 
 router = APIRouter()
-
 _agents: dict[str, Agent] = {}
 _stores: dict[str, PostgresMemoryStore] = {}
 
@@ -78,6 +82,15 @@ def chat(request: schemas.ChatRequest, db: Session = Depends(get_db)):
 
     reply, proposals, images = agent.chat_with_proposals(request.message)
 
+    # Save images to disk
+    image_filenames = []
+    for b64 in images:
+        filename = f"{uuid.uuid4()}.png"
+        path = os.path.join(IMAGES_DIR, filename)
+        with open(path, "wb") as f:
+            f.write(base64.b64decode(b64))
+        image_filenames.append(filename)
+
     db.add(models.Message(
         conversation_id=conv.id,
         role="user",
@@ -87,6 +100,7 @@ def chat(request: schemas.ChatRequest, db: Session = Depends(get_db)):
         conversation_id=conv.id,
         role="assistant",
         content=reply,
+        images=image_filenames,
     ))
     conv.updated_at = datetime.now(timezone.utc)
     db.commit()
